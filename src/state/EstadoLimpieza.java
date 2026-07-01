@@ -22,7 +22,7 @@ public class EstadoLimpieza implements EstadoHabitacion {
     public void checkOut(Habitacion habitacion) {
         throw new IllegalStateException("El cliente ya realizo el check-out.");
     }
-
+// Finaliza la limpieza y vuelve a dejar la habitación disponible
     @Override
     public void finalizarLimpieza(Habitacion habitacion) {
         habitacion.setEstado(new EstadoDisponible());

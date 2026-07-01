@@ -3,6 +3,8 @@ package state;
 import model.Habitacion;
 
 public class EstadoDisponible implements EstadoHabitacion {
+
+    //Cambia la habitación al estado Reservada
     @Override
     public void reservar(Habitacion habitacion) {
         habitacion.setEstado(new EstadoReservada());

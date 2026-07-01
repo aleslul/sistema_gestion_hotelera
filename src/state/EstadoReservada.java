@@ -8,11 +8,12 @@ public class EstadoReservada implements EstadoHabitacion {
         throw new IllegalStateException("La habitacion ya esta reservada.");
     }
 
+    //Cancela la reserva y devuelve la habitación al estado Disponible
     @Override
     public void cancelarReserva(Habitacion habitacion) {
         habitacion.setEstado(new EstadoDisponible());
     }
-
+    //Realiza el check-in y cambia la habitación al estado Ocupada.
     @Override
     public void checkIn(Habitacion habitacion) {
         habitacion.setEstado(new EstadoOcupada());

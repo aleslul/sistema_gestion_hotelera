@@ -7,6 +7,11 @@ import state.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+ Almacena la información de la habitación e
+ implementa Observable del patrón Observer,
+ notificando a los observadores cada vez que cambia su estado.
+ */
 public class Habitacion implements Observable {
     private int numero;
     private String tipo;
@@ -14,6 +19,10 @@ public class Habitacion implements Observable {
     private EstadoHabitacion estado;
     private List<Observador> observadores;
 
+    /*
+     Inicializa una habitación con estado disponible
+     y prepara la lista de observadores.
+     */
     public Habitacion(int numero, String tipo, double precio) {
         this.numero = numero;
         this.tipo = tipo;
@@ -22,6 +31,7 @@ public class Habitacion implements Observable {
         this.observadores = new ArrayList<>();
     }
 
+    // Solicita reservar, cancelar, checkIn y checkOut de la habitación según su estado actual.
     public void reservar() {
         estado.reservar(this);
     }
@@ -42,6 +52,10 @@ public class Habitacion implements Observable {
         estado.finalizarLimpieza(this);
     }
 
+    /*
+     Actualiza el estado de la habitación y notifica
+     automáticamente el cambio a todos los observadores.
+     */
     public void setEstado(EstadoHabitacion estado) {
         this.estado = estado;
         notificar("La habitacion " + numero + " ahora esta " + estado.getNombre());
@@ -52,11 +66,16 @@ public class Habitacion implements Observable {
     public String getTipo() { return tipo; }
     public double getPrecio() { return precio; }
 
+    // Registra o  elimina un nuevo observador para recibir notificaciones.
     @Override
-    public void agregarObservador(Observador o) { observadores.add(o); }
+    public void agregarObservador(Observador o) {
+        observadores.add(o);
+    }
 
     @Override
-    public void eliminarObservador(Observador o) { observadores.remove(o); }
+    public void eliminarObservador(Observador o) {
+        observadores.remove(o);
+    }
 
     @Override
     public void notificar(String mensaje) {

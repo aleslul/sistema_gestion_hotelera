@@ -17,7 +17,7 @@ public class EstadoOcupada implements EstadoHabitacion {
     public void checkIn(Habitacion habitacion) {
         throw new IllegalStateException("El check-in ya fue realizado.");
     }
-
+// Finaliza la estancia del cliente y cambia la habitación al estado Limpieza
     @Override
     public void checkOut(Habitacion habitacion) {
         habitacion.setEstado(new EstadoLimpieza());

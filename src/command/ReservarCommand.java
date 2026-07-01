@@ -7,7 +7,7 @@ import service.HotelService;
 import strategy.EstrategiaPago;
 
 import java.time.LocalDateTime;
-
+//Comando encargado de registrar una nueva reserva en el sistema
 public class ReservarCommand implements Command {
 
     private HotelService hotelService;
@@ -33,12 +33,12 @@ public class ReservarCommand implements Command {
         this.salida = salida;
         this.estrategiaPago = estrategiaPago;
     }
-
+    // Ejecuta la operación de reserva
     @Override
     public void execute() {
         reserva = hotelService.reservarHabitacion(cliente, habitacion, ingreso, salida, estrategiaPago);
     }
-
+    // Revierte la reserva realizada.
     @Override
     public void undo() {
         hotelService.cancelarReserva(reserva);

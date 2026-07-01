@@ -3,7 +3,7 @@ package command;
 import model.Reserva;
 import service.HotelService;
 import state.EstadoReservada;
-
+//Aplica el mismo criterio que ReservarCommand
 public class CancelarReservaCommand implements Command {
 
     private HotelService hotelService;
